@@ -1,0 +1,48 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #213547;
+  background-color: #ffffff;
+  --app-bg: #ffffff;
+  --surface-bg: #ffffff;
+  --panel-bg: #fafafa;
+  --control-bg: #ffffff;
+  --preview-bg: #f3f4f6;
+  --editor-bg: #fafafa;
+  --page-bg: #ffffff;
+  --page-text: #111827;
+  --page-muted: #374151;
+  --page-rule-color: #000000;
+  --page-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --text-main: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --border-subtle: #e5e7eb;
+  --border-strong: #d1d5db;
+  --button-bg: #f3f4f6;
+  --button-hover-bg: #e5e7eb;
+  --primary-bg: #2563eb;
+  --primary-hover-bg: #1d4ed8;
+  --primary-text: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 768px;
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+#root {
+  height: 100vh;
+}

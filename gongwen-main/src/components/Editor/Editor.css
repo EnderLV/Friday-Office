@@ -1,0 +1,69 @@
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+.editor-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background: var(--surface-bg);
+}
+
+.editor-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.editor-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.editor-textarea {
+  flex: 1;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  background: var(--editor-bg);
+}
+
+.editor-textarea::placeholder {
+  color: var(--text-faint);
+}
+
+/* 拖拽覆盖层 */
+.editor-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(37, 99, 235, 0.08);
+  border: 2px dashed #2563eb;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2563eb;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.editor-drop-overlay--importing {
+  background: rgba(37, 99, 235, 0.04);
+  border-style: solid;
+  color: #6b7280;
+}
