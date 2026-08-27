@@ -1,12 +1,54 @@
-# 公文排版工具
+# Friday Office
 
-基于 GB/T 9704 国标的党政机关公文在线排版工具，支持实时预览、智能分页和 DOCX 导出。
+Friday Office 是一个面向日常办公的本地化工具集合，目前核心功能为“公文排版”和“内容比对”。项目支持粘贴或导入文稿，自动识别 Markdown 与常见 AI 文案结构，按公文格式实时预览并导出 Word；同时支持 Word / Excel 文件比对，辅助快速核对差异。基于 GB/T 9704 国标的党政机关公文在线排版工具，支持实时预览、智能分页和 DOCX 导出。
 
-🔗 **在线体验：https://hehecat.github.io/gongwen/**
+## 当前功能
 
-📦 **离线版下载：[Releases](https://github.com/hehecat/gongwen/releases/latest)** — 下载 `gongwen.html`，双击即可使用
+- 公文排版：支持正文粘贴、文件导入、Markdown 识别、公文结构识别、右侧 A4 实时预览。
+- Word 导出：按用户设置导出符合排版要求的 `.docx` 文档。
+- 格式设置：支持标题、正文、各级标题、页边距、行距、首行缩进、版头版记等参数配置。
+- 规范检查：离线提示常见错别字、标点符号、空白格式、重复字词、敏感词和疑似错别字。
+- 内容比对：支持导入两个 Word 或 Excel 文件，左右展示差异并高亮标出。
+- AI 快捷入口：内置豆包、DeepSeek、通义千问、ChatGPT 等常用入口。
+- 离线单文件：可打包为独立 HTML，双击即可使用。
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhehecat%2Fgongwen)
+## 项目定位
+
+本项目优先服务高频办公场景，后续将在现有基础上扩展更多独立 HTML 工具，例如文本清洗、格式转换、二维码生成、文件校验、表格辅助处理等。
+
+## 本地开发
+
+```bash
+cd gongwen-main
+npm install
+npm run dev
+```
+
+## 构建
+
+```bash
+npm run build
+npm run build:single
+```
+
+## 技术栈
+
+- React 19
+- TypeScript
+- Vite
+- docx
+- mammoth
+- exceljs
+- diff
+
+## 版本
+
+当前稳定快照：v2026.8.26@LvWB
+
+## 说明
+
+本工具以本地处理为主，正文内容、文档比对和规范检查默认不上传服务器。后续如加入局域网互传、离线验证、更多办公工具，将在独立功能分支中逐步实现。
+
 
 ## 功能特性
 
@@ -47,24 +89,6 @@ npm run build:single   # 单文件离线构建，生成 dist/index.html（约 1M
 npm run preview        # 本地预览构建产物
 ```
 
-## 项目结构
-
-```
-src/
-├── components/
-│   ├── Editor/          # 文本编辑器（支持拖拽上传）
-│   ├── Preview/         # A4 分页预览 (A4Page + Preview)
-│   ├── SettingsModal/   # 格式配置弹窗（含版头/版记设置）
-│   └── Toolbar/         # 顶部工具栏（导入/导出）
-├── contexts/            # DocumentConfig 全局状态
-├── exporter/            # DOCX 导出 (docxBuilder + styleFactory)
-├── hooks/               # useDocumentParser / usePagination
-├── parser/              # 公文文本 → AST 解析器
-├── types/               # AST 节点类型 / 文档配置类型
-├── utils/               # 文件导入 / 标点净化
-└── constants/           # GB/T 9704 排版常量
-```
 
 ## License
-
-MIT
+Apache 2.0 协议
